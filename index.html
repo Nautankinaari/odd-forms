@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full overflow-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODD FORMS.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Homemade Apple & Shadows Into Light for delicate handwritten script, Newsreader for editorial serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: '#e6e6d8',
+                        espresso: '#1e1b18',
+                        vermillion: '#ad2626',
+                    },
+                    fontFamily: {
+                        helvetica: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                        handwritten: ['"Homemade Apple"', '"Shadows Into Light"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Strict viewport lock on desktop so the composition reads as a single printed spread */
+        html, body {
+            height: 100%;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Subtle staggered entrance animation */
+        @keyframes editorialFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-panel-left {
+            animation: editorialFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .fade-in-panel-right {
+            opacity: 0;
+            animation: editorialFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+        }
+
+        /* Delicate handwritten script styling with gentle tilt and hover shift */
+        .handwritten-accent {
+            font-family: 'Homemade Apple', 'Shadows Into Light', cursive;
+            font-weight: 300;
+            color: #ad2626;
+            transform: rotate(-3.5deg);
+            display: inline-block;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: default;
+        }
+
+        .handwritten-accent:hover {
+            transform: rotate(-1.5deg) translateY(-2px);
+        }
+
+        /* Smooth hairline underline expansion on email link */
+        .email-link {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+            padding-bottom: 3px;
+            transition: color 0.25s ease;
+        }
+
+        .email-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            transform: scaleX(0.65);
+            transform-origin: left center;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+        }
+
+        .email-link:hover {
+            color: #ad2626;
+        }
+
+        .email-link:hover::after {
+            transform: scaleX(1);
+            background-color: #ad2626;
+        }
+
+        /* Allow vertical scrolling on smaller viewports or stacked mobile layout */
+        @media (max-width: 767px), (max-height: 640px) {
+            html, body {
+                overflow-y: auto;
+                height: auto;
+                min-height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body class="font-helvetica bg-sage text-espresso flex flex-col md:flex-row min-h-screen md:h-screen w-full">
+
+    <!-- LEFT PANEL: Pale Sage (#e6e6d8) -->
+    <section class="fade-in-panel-left w-full md:w-1/2 bg-sage text-espresso min-h-[46vh] md:h-full p-6 sm:p-10 md:p-12 lg:p-14 flex flex-col justify-between">
+        <!-- Top-Left Studio Wordmark -->
+        <div>
+            <h1 class="font-helvetica font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-espresso uppercase leading-none">
+                ODD FORMS.
+            </h1>
+        </div>
+
+        <!-- Horizontally & Vertically Centered Handwritten Accent -->
+        <div class="flex-1 flex items-center justify-center py-8 md:py-0">
+            <span class="handwritten-accent text-3xl sm:text-4xl md:text-4xl lg:text-[2.75rem] leading-loose tracking-normal text-center">
+                coming soon!
+            </span>
+        </div>
+
+        <!-- Bottom Grounded Domain -->
+        <div>
+            <span class="font-helvetica text-xs sm:text-sm tracking-wider text-espresso/75">
+                www.oddforms.in
+            </span>
+        </div>
+    </section>
+
+    <!-- RIGHT PANEL: Deep Espresso Charcoal (#1e1b18) -->
+    <section class="fade-in-panel-right w-full md:w-1/2 bg-espresso text-sage min-h-[54vh] md:h-full p-6 sm:p-10 md:p-12 lg:p-14 flex flex-col justify-between">
+        <!-- Spacer to push editorial content slightly downward away from top-left ODD FORMS. -->
+        <div class="hidden md:block md:h-10 lg:h-14" aria-hidden="true"></div>
+
+        <!-- Centered Editorial Copy Block -->
+        <div class="w-full max-w-md mx-auto my-auto pt-4 md:pt-6 pb-8 md:pb-10 space-y-5 sm:space-y-6">
+            <h2 class="font-serif italic text-xl sm:text-2xl text-sage font-normal leading-snug">
+                A little space for things that take up space.
+            </h2>
+
+            <p class="font-helvetica text-xs sm:text-sm md:text-[0.92rem] text-sage/85 leading-relaxed font-normal">
+                An independent design practice working across spaces, objects and everything in between. Bringing ideas to life through design, direction and a healthy curiosity for the unexpected.
+            </p>
+
+            <div class="pt-4 sm:pt-5 space-y-2 border-t border-sage/15">
+                <p class="font-helvetica text-sm sm:text-[0.95rem] font-medium text-sage">
+                    In the meantime, let's talk.
+                </p>
+                <p class="font-helvetica text-xs sm:text-sm text-sage/75 leading-relaxed">
+                    Have a project in mind? Want a peek at the portfolio? Just say hello.
+                </p>
+                <div class="pt-1.5">
+                    <a href="mailto:arsanjanasandeep@gmail.com"
+                       id="emailLink"
+                       class="email-link font-helvetica text-xs sm:text-sm font-medium text-sage">
+                        arsanjanasandeep@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Uncrowded Grounded Footer -->
+        <footer class="w-full max-w-md mx-auto pt-6 sm:pt-8 border-t border-sage/15 space-y-1.5 text-xs text-sage/75">
+            <p class="font-serif italic text-xs sm:text-sm text-sage/90">
+                More soon. Promise.
+            </p>
+            <p class="font-helvetica tracking-normal leading-relaxed text-sage/70">
+                Bengaluru, India &middot; Available for projects elsewhere.
+            </p>
+        </footer>
+    </section>
+
+    <script>
+        (function () {
+            // Safely handle email click-to-copy while preserving mailto navigation
+            const emailLink = document.getElementById('emailLink');
+            if (!emailLink) return;
+
+            const originalEmail = 'arsanjanasandeep@gmail.com';
+            let resetTimer = null;
+
+            emailLink.addEventListener('click', function () {
+                try {
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                        navigator.clipboard.writeText(originalEmail).catch(function () {
+                            // Fallback ignored so mailto continues cleanly
+                        });
+                    }
+                    emailLink.textContent = 'copied to clipboard';
+                    clearTimeout(resetTimer);
+                    resetTimer = setTimeout(function () {
+                        emailLink.textContent = originalEmail;
+                    }, 2000);
+                } catch (err) {
+                    // Fail silently without interrupting mailto link
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
